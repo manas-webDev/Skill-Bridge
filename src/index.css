@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+
+  --font-display: "Instrument Serif", Georgia, serif;
+
+  --font-sans: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--oil-canvas);
+  --color-surface: var(--oil-surface);
+  --color-input: var(--oil-input);
+  --color-subtle: var(--oil-subtle);
+  --color-panel: var(--oil-panel);
+
+  --color-line: var(--oil-border);
+  --color-line-soft: var(--oil-border-soft);
+  --color-line-strong: var(--oil-border-strong);
+
+  --color-ink: var(--oil-text);
+  --color-muted: var(--oil-muted);
+  --color-placeholder: var(--oil-placeholder);
+
+  --color-accent: var(--oil-accent);
+  --color-accent-hover: var(--oil-accent-hover);
+  --color-accent-text: var(--oil-accent-text);
+  --color-on-accent: var(--oil-on-accent);
+  --color-accent-soft: var(--oil-accent-soft);
+  --color-accent-border: var(--oil-accent-border);
+
+  --color-danger: var(--oil-danger);
+  --color-danger-bg: var(--oil-danger-bg);
+  --color-danger-hover: var(--oil-danger-hover);
+  --color-danger-soft: var(--oil-danger-soft);
+  --color-warning: var(--oil-warning);
+  --color-toast: var(--oil-toast);
+  --color-toast-text: var(--oil-toast-text);
+  --color-backdrop: var(--oil-backdrop);
+}
+
+:root {
+  --oil-canvas: #F4F1EA;
+  --oil-surface: #FAF8F3;
+  --oil-input: #FFFFFF;
+  --oil-subtle: #EAE4D7;
+  --oil-panel: #EAE4D7;
+  --oil-border: #D6CFC0;
+  --oil-border-soft: #E5DFD2;
+  --oil-border-strong: #141412;
+  --oil-text: #141412;
+  --oil-muted: #5C5951;
+  --oil-placeholder: #6F6A60;
+  --oil-accent: #C93B22;
+  --oil-accent-hover: #A82E18;
+  --oil-accent-text: #B8321B;
+  --oil-on-accent: #FFFFFF;
+  --oil-accent-soft: #F9E8E4;
+  --oil-accent-border: #E8BDB3;
+  --oil-danger: #B42318;
+  --oil-danger-bg: #B42318;
+  --oil-danger-hover: #911C13;
+  --oil-danger-soft: #FEF3F2;
+  --oil-warning: #9A5B13;
+  --oil-toast: #141412;
+  --oil-toast-text: #F4F1EA;
+  --oil-backdrop: rgba(20, 20, 18, 0.5);
+}
+
+.dark {
+  --oil-canvas: #111110;
+  --oil-surface: #1B1A17;
+  --oil-input: #141311;
+  --oil-subtle: #262420;
+  --oil-panel: #161513;
+  --oil-border: #2E2B26;
+  --oil-border-soft: #24221E;
+  --oil-border-strong: #4A453D;
+  --oil-text: #F2EFE8;
+  --oil-muted: #A8A296;
+  --oil-placeholder: #8A8478;
+  --oil-accent: #E2583E;
+  --oil-accent-hover: #EE6C54;
+  --oil-accent-text: #F2745C;
+  --oil-on-accent: #141110;
+  --oil-accent-soft: rgba(226, 88, 62, 0.14);
+  --oil-accent-border: rgba(226, 88, 62, 0.34);
+  --oil-danger: #F87171;
+  --oil-danger-bg: #DC2626;
+  --oil-danger-hover: #B91C1C;
+  --oil-danger-soft: rgba(220, 38, 38, 0.15);
+  --oil-warning: #FBBF24;
+  --oil-toast: #24221E;
+  --oil-toast-text: #F2EFE8;
+  --oil-backdrop: rgba(0, 0, 0, 0.72);
+}
+
+@layer base {
+  html {
+
+    font-size: 17px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+
+    font-family: var(--font-sans);
+    background-color: var(--oil-canvas);
+    color: var(--oil-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
