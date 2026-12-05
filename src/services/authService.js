@@ -50,15 +50,6 @@ export async function loginWithEmail(email, password) {
   return { uid: cred.user.uid, email: cred.user.email };
 }
 
-export async function loginAsDemo() {
-  const demoEmail = import.meta.env.VITE_DEMO_EMAIL;
-  const demoPassword = import.meta.env.VITE_DEMO_PASSWORD;
-  if (!demoEmail || !demoPassword) {
-    throw new Error('Demo account credentials are not configured in .env.');
-  }
-  return loginWithEmail(demoEmail, demoPassword);
-}
-
 export async function resetPassword(email) {
   const cleanEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
   if (!cleanEmail || !cleanEmail.includes('@')) {

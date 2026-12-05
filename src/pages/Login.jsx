@@ -9,7 +9,6 @@ import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../context/ToastContext';
 import {
   getAuthErrorMessage,
-  loginAsDemo,
   loginWithEmail,
   resetPassword,
 } from '../services/authService';
@@ -38,20 +37,6 @@ export default function Login() {
   if (user) {
     return <Navigate to={redirectTo} replace />;
   }
-
-  const handleDemoLogin = async () => {
-    setErrorMsg('');
-    setSubmitting(true);
-    try {
-      await loginAsDemo();
-      showToast('Welcome back to SkillBridge.');
-      navigate(redirectTo, { replace: true });
-    } catch (err) {
-      setErrorMsg(getAuthErrorMessage(err));
-    } finally {
-      setSubmitting(false);
-    }
-  };
 
   const handleEmailLogin = async (event) => {
     event.preventDefault();
@@ -131,7 +116,7 @@ export default function Login() {
                 Sign in to SkillBridge
               </h2>
               <p className="mt-1 text-xs text-muted">
-                Sign in to continue, or try the demo account.
+                Sign in with your email and password.
               </p>
             </div>
 
@@ -144,21 +129,6 @@ export default function Login() {
                 <span>{errorMsg}</span>
               </div>
             )}
-
-            <Button
-              variant="secondary"
-              onClick={handleDemoLogin}
-              disabled={submitting}
-              className="w-full min-h-[44px]"
-            >
-              Continue as Demo User
-            </Button>
-
-            <div className="relative flex items-center py-1">
-              <div className="flex-grow border-t border-line-soft" />
-              <span className="mx-3 text-xs text-muted">or with email</span>
-              <div className="flex-grow border-t border-line-soft" />
-            </div>
 
             <form onSubmit={handleEmailLogin} noValidate className="space-y-4">
               <Input
