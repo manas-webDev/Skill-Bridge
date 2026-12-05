@@ -2,8 +2,6 @@
 
 Peer-to-peer skill exchange and doubt-solving app built with React, Vite, Tailwind CSS, and Firebase.
 
-Live Demo: [YOUR-LIVE-LINK](YOUR-LIVE-LINK)
-
 ## Features
 
 - **Auth & Protected Routes**: Email/password sign-up and login via Firebase Auth, password reset, demo login, and route guards for signed-in pages.
@@ -20,20 +18,34 @@ Live Demo: [YOUR-LIVE-LINK](YOUR-LIVE-LINK)
 - **Backend**: Firebase Authentication, Cloud Firestore, Firestore Security Rules
 - **Hosting**: Vercel
 
+## Project Structure
+
+```
+src/
+├── components/   # common UI, chat bubble, layout (Navbar, ProtectedRoute, ErrorBoundary)
+├── context/      # Auth, Theme, Toast, Unread contexts
+├── hooks/        # useAuth, useTheme, useDebounce
+├── pages/        # route-level pages
+├── services/     # Firebase logic (auth, users, requests, sessions, chat, doubts)
+├── utils/        # skill matching, chat-seen tracking
+├── firebase.js   # Firebase initialization
+└── App.jsx       # routes and providers
+```
+
 ## App Routes
 
-| Route | Description | Access |
-|-------|-------------|--------|
-| `/` | Landing page | Public |
-| `/login`, `/signup` | Sign in / Sign up | Public |
-| `/dashboard` | Overview | Protected |
-| `/profile`, `/profile/edit` | View and edit profile | Protected |
-| `/my-skills` | Manage teach/learn skills | Protected |
-| `/explore`, `/users/:userId` | Browse and view learners | Protected |
-| `/requests` | Sent and received requests | Protected |
-| `/sessions` | Active sessions | Protected |
-| `/chat`, `/chat/:sessionId` | Session chat | Protected |
-| `/doubts`, `/doubts/ask`, `/doubts/:questionId` | DoubtSolve Q&A | Protected |
+| Route                                           | Description                | Access    |
+| ----------------------------------------------- | -------------------------- | --------- |
+| `/`                                             | Landing page               | Public    |
+| `/login`, `/signup`                             | Sign in / Sign up          | Public    |
+| `/dashboard`                                    | Overview                   | Protected |
+| `/profile`, `/profile/edit`                     | View and edit profile      | Protected |
+| `/my-skills`                                    | Manage teach/learn skills  | Protected |
+| `/explore`, `/users/:userId`                    | Browse and view learners   | Protected |
+| `/requests`                                     | Sent and received requests | Protected |
+| `/sessions`                                     | Active sessions            | Protected |
+| `/chat`, `/chat/:sessionId`                     | Session chat               | Protected |
+| `/doubts`, `/doubts/ask`, `/doubts/:questionId` | DoubtSolve Q&A             | Protected |
 
 ## Firestore Data Model
 
@@ -47,23 +59,6 @@ questions/{id}          -> author, title, body, category, status
 ```
 
 Access is enforced in `firestore.rules`: users can only edit their own profile, requests are visible only to sender/receiver, sessions and messages are restricted to the two participants, and only question/answer authors (or the question owner for answers) can delete them.
-
-## Local Setup
-
-### Prerequisites
-- Node.js 18+
-- A Firebase project with Email/Password Auth and Cloud Firestore enabled
-
-### Steps
-
-```bash
-git clone https://github.com/manas-webDev/skillbridge.git
-cd skillbridge
-npm install
-cp .env.example .env
-```
-
-Fill in `.env` with your Firebase config:
 
 ```env
 VITE_FIREBASE_API_KEY=
@@ -89,13 +84,3 @@ npm run dev
 - `npm run build` — production build (`dist/`)
 - `npm run preview` — preview production build
 - `npm run lint` — run ESLint
-
-## Deployment (Vercel)
-
-1. Push to GitHub and import the repo in Vercel (`vercel.json` handles SPA route rewrites).
-2. Add all `VITE_*` variables from `.env.example` under **Settings -> Environment Variables**.
-3. Deploy, then add your Vercel domain in Firebase Console under **Authentication -> Settings -> Authorized domains**.
-
-## Author
-
-**Manas Pal** — [GitHub](https://github.com/manas-webDev) · [LinkedIn](https://linkedin.com/in/manas-pal)
